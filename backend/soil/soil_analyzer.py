@@ -9,7 +9,7 @@ from .site_gen import boundaries
 
 
 ee.Initialize(
-    project="soil-erosion-506507"
+    project="eternal-algebra-491904-k3"
 )
 def assess_soil(lat, long, site):
 

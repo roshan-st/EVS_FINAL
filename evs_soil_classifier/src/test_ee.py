@@ -1,5 +1,5 @@
 import ee
-
-ee.Initialize(project="soil-erosion-506507")
+project="eternal-algebra-491904-k3"
+ee.Initialize(project="eternal-algebra-491904-k3")
 
 print("Earth Engine connected!")
