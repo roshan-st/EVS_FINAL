@@ -1,5 +1,6 @@
 import math
-import random
+
+
 def site_dimensions(area_km2):
     side=math.sqrt(area_km2)
     return side
@@ -15,22 +16,12 @@ def boundaries(lat,log,site):
     mw=log-ew/2
     '''return mn,ms,me,mw'''
     combined=[]
-    '''gapf=(me-mw)/4
-    gapl=(mn-ms)/4
-    gl=[]
-    gf=[]
-    for i in range(5):
-        gl.append(ms+gapl*i)
-        gf.append(mw+gapf*i)
-    print(gl)
-    print(gf)'''
-    combined=[]
-    '''for i in gl:
-        for j in gf:
-            combined.append((i,j))
-    print(combined)'''
-    for i in range(1000):
-        combined.append((random.uniform(ms,mn),random.uniform(mw,me)))
+    grid_size = 32
+    for row in range(grid_size):
+        sample_lat = ms + ((row + 0.5) * (mn - ms) / grid_size)
+        for column in range(grid_size):
+            sample_lon = mw + ((column + 0.5) * (me - mw) / grid_size)
+            combined.append((sample_lat, sample_lon))
     
     return combined
 #print(boundaries(20.5,17.0,50))

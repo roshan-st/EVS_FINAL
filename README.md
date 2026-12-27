@@ -115,7 +115,7 @@ The soil-loss estimation follows the Revised Universal Soil Loss Equation:
 A = R × K × LS × C × P
 ```
 
-Where A is estimated annual soil loss, R is rainfall erosivity, K is soil erodibility, LS represents slope length and steepness, C is the cover-management factor, and P represents conservation/support practices.
+Where A is estimated annual soil loss, R is rainfall erosivity, K is soil erodibility, LS represents slope length and steepness, C is the cover-management factor, and P represents conservation/support practices. The site screening value uses the conservative 99th percentile of deterministic grid samples so severe erosion hotspots are not hidden by a site-wide mean.
 
 ## Decision Engine
 
@@ -124,10 +124,12 @@ The decision engine combines renewable-resource strength with environmental cons
 | Energy Condition | Soil Condition | Typical Outcome |
 |---|---|---|
 | Strong solar + strong wind | LOW | HIGHLY SUITABLE |
-| Strong solar + strong wind | MODERATE | SUITABLE |
-| Strong solar + strong wind | HIGH | CONDITIONALLY SUITABLE |
-| Strong solar + strong wind | VERY HIGH | NOT RECOMMENDED |
+| Strong solar + strong wind | MODERATE | CONDITIONALLY SUITABLE |
+| Strong solar + strong wind | HIGH | NOT RECOMMENDED |
+| Strong solar + strong wind | VERY HIGH | NOT SUITABLE |
 | Acceptable energy | LOW / MODERATE | CONDITIONALLY SUITABLE |
+| Acceptable energy | HIGH | NOT RECOMMENDED |
+| Any energy | VERY HIGH | NOT SUITABLE |
 | Poor energy | Any | NOT SUITABLE |
 
 These are project-defined screening rules and are not regulatory or engineering approval standards.

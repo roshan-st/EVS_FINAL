@@ -57,7 +57,7 @@ def _soil_interpretation(soil_loss, soil_risk):
         outlook = "Very high erosion risk is a major constraint and can outweigh otherwise favorable resource conditions."
 
     return (
-        f"Estimated mean soil loss is {soil_loss} t/ha/yr and the screening risk is {soil_risk.lower()}. "
+        f"The conservative 99th-percentile soil loss is {soil_loss} t/ha/yr and the screening risk is {soil_risk.lower()}. "
         f"{outlook}"
     )
 
@@ -149,20 +149,20 @@ def evaluate_site(latitude, longitude, site_area):
             "It is a strong candidate for renewable-energy development, subject to detailed technical studies."
         )
     elif solar_good and wind_good and soil_risk == "Moderate":
-        final_decision = "SUITABLE"
-        action = "PROCEED WITH FURTHER ASSESSMENT"
-        message = (
-            "The site has strong solar and wind resources, but moderate soil erosion risk should be considered during planning and construction."
-        )
-    elif solar_good and wind_good and soil_risk == "High":
         final_decision = "CONDITIONALLY SUITABLE"
         action = "MITIGATION REQUIRED"
         message = (
-            "The site has strong renewable-energy resources, but high soil erosion risk presents an environmental constraint. "
-            "Erosion-control and site-stabilization measures should be investigated before development."
+            "The site has strong solar and wind resources, but moderate soil erosion risk requires erosion-control, drainage and construction-planning measures before development."
+        )
+    elif solar_good and wind_good and soil_risk == "High":
+        final_decision = "NOT RECOMMENDED"
+        action = "CONSIDER AN ALTERNATIVE SITE"
+        message = (
+            "The site has strong renewable-energy resources, but high soil erosion risk is a major environmental and engineering constraint. "
+            "An alternative site should be considered before development."
         )
     elif solar_good and wind_good and soil_risk == "Very High":
-        final_decision = "NOT RECOMMENDED"
+        final_decision = "NOT SUITABLE"
         action = "CONSIDER AN ALTERNATIVE SITE"
         message = (
             "The site has strong renewable-energy resources, but very high soil erosion risk makes it unsuitable for straightforward development. "
@@ -177,17 +177,24 @@ def evaluate_site(latitude, longitude, site_area):
         )
     elif solar_acceptable and wind_acceptable and soil_risk == "Moderate":
         final_decision = "CONDITIONALLY SUITABLE"
-        action = "FURTHER TECHNICAL STUDY"
+        action = "MITIGATION REQUIRED"
         message = (
             "The site combines usable renewable-energy resources with moderate soil erosion risk. "
-            "Solar is moderate and wind is excellent in this case; a detailed technical assessment is recommended before development."
+            "Erosion-control and drainage measures must be assessed alongside detailed resource and engineering studies."
         )
-    elif solar_acceptable and wind_acceptable and soil_risk in ["High", "Very High"]:
+    elif solar_acceptable and wind_acceptable and soil_risk == "High":
         final_decision = "NOT RECOMMENDED"
         action = "CONSIDER AN ALTERNATIVE SITE"
         message = (
             "The renewable-energy resources are not strong enough to clearly justify development while soil erosion risk is elevated. "
             "An alternative site with a better balance of energy resources and environmental conditions should be considered."
+        )
+    elif solar_acceptable and wind_acceptable and soil_risk == "Very High":
+        final_decision = "NOT SUITABLE"
+        action = "CONSIDER AN ALTERNATIVE SITE"
+        message = (
+            "The renewable-energy resources are not strong enough to offset very high soil erosion risk. "
+            "The site is not suitable for development screening and an alternative site should be considered."
         )
     else:
         final_decision = "NOT SUITABLE"
@@ -266,7 +273,7 @@ def evaluate_site(latitude, longitude, site_area):
         },
         "methodology": [
             "Solar, wind and temperature indicators are obtained from the current energy screening workflow.",
-            "Soil erosion risk is derived from the current RUSLE-based soil workflow and its sampled environmental inputs.",
+            "Soil erosion risk is derived from the current RUSLE-based soil workflow using a deterministic grid and a conservative 99th-percentile site value.",
             "The final suitability class is a project screening rule that balances renewable-resource strength against soil-erosion constraint.",
         ],
         "limitations": [

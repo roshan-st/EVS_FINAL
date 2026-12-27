@@ -2,15 +2,32 @@
 import ee
 import pandas as pd
 import numpy as np
+import os
 
 from .site_gen import boundaries
 
 
 
 
-ee.Initialize(
-    project="eternal-algebra-491904-k3"
-)
+def initialize_earth_engine():
+    project = os.getenv("EARTHENGINE_PROJECT", "eternal-algebra-491904-k3")
+    service_account = os.getenv("EARTHENGINE_SERVICE_ACCOUNT")
+    private_key = os.getenv("EARTHENGINE_PRIVATE_KEY")
+
+    if service_account and private_key:
+        credentials = ee.ServiceAccountCredentials(
+            service_account,
+            key_data=private_key,
+        )
+        ee.Initialize(credentials=credentials, project=project)
+        return
+
+    ee.Initialize(project=project)
+
+
+initialize_earth_engine()
+
+
 def assess_soil(lat, long, site):
 
 
@@ -437,9 +454,9 @@ def assess_soil(lat, long, site):
     # OVERALL SITE RESULT
     # ==========================================
 
-    site_soil_loss = df[
-        "soil_loss"
-    ].mean()
+    # A mean hides severe ravine or slope hotspots inside a large site. Use a
+    # conservative upper-tail value for screening while retaining all samples.
+    site_soil_loss = df["soil_loss"].quantile(0.99)
 
 
     # ==========================================
